@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шүр Карго</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-98MWVRWVQ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-98MWVRWVQ8');
+</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ТАНЫ ҮНДСЭН STYLE-УУД (БҮРЭН СЭРГЭЭСЭН) */
+        body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; background:#eef2f7; color: #333; }
+        header { background: linear-gradient(135deg, #0056b3, #003366); color: white; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 15px 5%; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-bottom: 3px solid #ffdd00; gap: 20px; }
+        .header-left { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+        .header-left img { height: 60px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3)); transition: transform 0.3s ease; }
+        .header-left h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); }
+        .header-right { max-width: 450px; text-align: right; }
+        .header-right p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.95; font-style: italic; }
+
+        .news-ticker { background: #ffdd00; color: #003366; padding: 10px 0; font-weight: bold; font-size: 15px; border-bottom: 1px solid #ddd; }
+
+        .container { max-width:700px; margin:40px auto; background:white; padding:30px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+        .container h2 { text-align: center; color: #0077cc; margin-bottom: 25px; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding:12px 15px; border-radius:8px; border:1px solid #ddd; font-size:16px; outline: none; }
+        #searchBtn { width: 120px; padding:12px; border:none; border-radius:8px; background:#0077cc; color:white; font-size:16px; cursor:pointer; transition:0.3s; }
+        #searchBtn:hover { background:#005fa3; }
+        
+        .table-container { overflow-x: auto; margin-top: 20px; }
+        table { width:100%; border-collapse:collapse; min-width: 400px; }
+        th, td { padding:15px; text-align:center; border-bottom:1px solid #eee; }
+        th { background:#f8f9fa; color:#555; font-size: 13px; text-transform:uppercase; }
+        .status { padding:5px 12px; border-radius:20px; color:white; font-size: 12px; font-weight:bold; display: inline-block; min-width: 90px; }
+        .status.delivered { background:#888; } 
+        .status.active { background:#62c162; }   
+
+        .total-box { margin-top:20px; font-weight:bold; font-size:18px; text-align:right; color: #0077cc; }
+
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 5% auto; padding: 30px; border-radius: 15px; width: 90%; max-width: 550px; position: relative; max-height: 85vh; overflow-y: auto; }
+        .close-modal { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #999; }
+
+        .services { padding:40px 5%; max-width:1100px; margin:0 auto; }
+        .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px; }
+        .card { background:white; padding:25px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.05); text-align:center; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card i { font-size: 30px; color: #0077cc; margin-bottom: 15px; }
+        .card button { background: #f0f7ff; color: #0077cc; border: 1px solid #0077cc; padding: 8px 20px; border-radius: 5px; cursor: pointer; margin-top:10px; font-weight: bold; }
+
+        .location-section { padding: 40px 5%; background: white; border-top: 1px solid #eee; }
+        .location-container { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; }
+        .location-info { flex: 1; min-width: 300px; background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 5px solid #0077cc; }
+        .map-box { flex: 1.5; min-width: 300px; height: 350px; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        footer { background:#333; color:white; text-align:center; padding:20px; font-size:14px; margin-top: 20px; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            .header-right { text-align: center; max-width: 100%; }
+            .header-left { margin-bottom: 5px; }
+            .header-left h1 { font-size: 24px; }
+            .search-box { flex-direction: column; }
+            #searchBtn { width: 100%; }
+            .container { width: 92%; margin: 20px auto; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <img src="logo.png" alt="Logo">
+        <h1>ШҮР КАРГО</h1>
+    </div>
+    <div class="header-right">
+        <p>Хятад улсын онлайн сайтуудаас захиалсан таны барааг хурдан шуурхай, найдвартай хүргэнэ.</p>
+        <a href="https://www.facebook.com/profile.php?id=100054506603119" target="_blank" style="color: #ffdd00; text-decoration: none; font-size: 13px; display: inline-block; margin-top: 8px;">
+            <i class="fa-brands fa-facebook"></i> Манай Фэйсбүүк хуудас
+        </a>
+    </div>
+</header>
+
+<div class="news-ticker">
+    <marquee id="dynamicNews" behavior="scroll" direction="left">Мэдээлэл уншиж байна...</marquee>
+</div>
+
+<div class="container">
+    <h2>Бараа шалгах</h2>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Утасны дугаар эсвэл барааны код...">
+        <button id="searchBtn">Хайх</button>
+    </div>
+    <div id="resultArea"></div>
+</div>
+
+<section class="services">
+    <div class="cards">
+        <div class="card"><i class="fa-solid fa-location-dot"></i><h3>Хаяг холбох</h3><button onclick="showDetail('branch')">Харах</button></div>
+        <div class="card"><i class="fa-solid fa-tags"></i><h3>Үнэ тариф</h3><button onclick="showDetail('price')">Харах</button></div>
+        <div class="card"><i class="fa-solid fa-circle-info"></i><h3>Заавар</h3><button onclick="showDetail('guide')">Харах</button></div>
+        <div class="card"><i class="fa-solid fa-triangle-exclamation"></i><h3>Анхааруулга</h3><button onclick="showDetail('caution')">Харах</button></div>
+    </div>
+</section>
+
+<section class="location-section">
+    <div class="location-container">
+        <div class="location-info">
+            <h3>📍 Улаанбаатар хот</h3>
+            <p><strong>Байршил:</strong> БЗД, 8-р хороо, Хэрлэн төв, В1 давхар</p>
+            <p><strong>Цагийн хуваарь:</strong></p>
+            <table style="width:100%; border-collapse:collapse;"><tr style="background:#eee;"><th>Гараг</th><th>Ажиллах цаг</th></tr><tr><td>Даваа-Баасан</td><td>11:00-19:00</td></tr><tr><td>Бямба</td><td>Амарна</td></tr><tr><td>Ням</td><td>12:00-17:00</td></tr></table>
+        </div>
+        <div class="map-box">
+           <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1336.984507235228!2d106.995821!3d47.917637!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d9691c61236b009%3A0x84190eabfcbc046f!2zMTIxLCDQkdCX0JQgLSA4INGF0L7RgNC-0L4sINCj0LvQsNCw0L3QsdCw0LDRgtCw0YAgMTMyODA!5e0!3m2!1smn!2smn!4v1775375733165!5m2!1smn!2smn" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Шүр Карго | Бүх эрх хуулиар хамгаалагдсан | Утас: 99077560, 95077560</p>
+</footer>
+
+<script>
+// ҮНДСЭН ХОЛБООСУУД
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBxEkn-9pxCcIk5Cza7Tk7L6v4W9MT3f6n006iAJXxCcb_Y5zZVtXRww-S4F07VK-Zm5vTNMwTj_5n/pub?gid=0&single=true&output=csv";
+const newsURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBxEkn-9pxCcIk5Cza7Tk7L6v4W9MT3f6n006iAJXxCcb_Y5zZVtXRww-S4F07VK-Zm5vTNMwTj_5n/pub?gid=1068788503&single=true&output=csv"; 
+
+async function loadNews() {
+    try {
+        const res = await fetch(newsURL);
+        const text = await res.text();
+        const rawNews = text.split('\n')[0];
+        const cleanNews = rawNews ? rawNews.replace(/"/g, '').trim() : "";
+        document.getElementById("dynamicNews").innerText = cleanNews ? "📢 МЭДЭЭЛЭЛ: " + cleanNews : "📢 Шүр Карго-д тавтай морилно уу.";
+    } catch (e) {
+        document.getElementById("dynamicNews").innerText = "📢 Шүр Карго-д тавтай морилно уу.";
+    }
+}
+loadNews();
+
+const searchBtn = document.getElementById("searchBtn");
+const searchInput = document.getElementById("searchInput");
+const resultArea = document.getElementById("resultArea");
+const modal = document.getElementById("infoModal");
+const modalBody = document.getElementById("modalBody");
+
+searchBtn.onclick = async function() {
+    const query = searchInput.value.trim().toLowerCase();
+    if(!query) { alert("Мэдээлэл оруулна уу"); return; }
+    
+    resultArea.innerHTML = "<p style='text-align:center;'>Хайж байна...</p>";
+    
+    try {
+        const res = await fetch(sheetURL);
+        const csvText = await res.text();
+        const rows = csvText.split('\n');
+        const items = [];
+        
+        for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i].split(',');
+            if (cols.length >= 3) {
+                items.push({
+                    code: cols[0]?.trim().toLowerCase() || "",
+                    price: cols[1]?.trim() || "0",
+                    status: cols[2]?.trim() || "",
+                    date: cols[3]?.trim() || "-",
+                    phone: cols[4]?.trim().toLowerCase() || ""
+                });
+            }
+        }
+
+        const results = items.filter(item => item.code.includes(query) || item.phone.includes(query));
+
+        if(results.length === 0) {
+            resultArea.innerHTML = `<p style="text-align:center; color:red;">Мэдээлэл олдсонгүй.</p>`;
+            return;
+        }
+
+        const exactCodeMatch = items.some(item => item.code === query);
+        const deliveredItems = results.filter(item => item.status.toLowerCase().includes("олгосон"));
+        const activeItems = results.filter(item => !item.status.toLowerCase().includes("олгосон"));
+
+        let html = "";
+
+        // Барааны жагсаалт хүснэгт
+        if (exactCodeMatch || activeItems.length > 0) {
+            html += `<div class="table-container"><table><tr><th style="width: 40px;">№</th><th>Код</th><th>Үнэ</th><th>Төлөв</th><th>Огноо</th></tr>`;
+            
+            const itemsToDisplay = exactCodeMatch ? results : activeItems;
+            let currentToPaySum = 0;
+            
+            itemsToDisplay.forEach((p, index) => {
+                let priceNum = parseInt(p.price.replace(/[^0-9]/g, '')) || 0;
+                let isDelivered = p.status.toLowerCase().includes("олгосон");
+                if (!isDelivered) currentToPaySum += priceNum;
+                
+                let statusBg = isDelivered ? "#888" : "#62c162";
+                let rowStyle = isDelivered ? "opacity:0.8; background:#f9f9f9;" : "";
+
+                html += `<tr style="${rowStyle}">
+                            <td style="font-weight:bold; color:#666;">${index + 1}</td>
+                            <td><strong>${p.code.toUpperCase()}</strong></td>
+                            <td>${priceNum.toLocaleString()}₮</td>
+                            <td><span class="status" style="background:${statusBg};">${p.status}</span></td>
+                            <td>${p.date}</td>
+                        </tr>`;
+            });
+            html += `</table></div>`;
+            
+            if (currentToPaySum > 0) {
+                html += `<div class="total-box">Төлөх нийт дүн: ${currentToPaySum.toLocaleString()}₮</div>`;
+            }
+        } else {
+            html += `<p style="text-align:center; padding:20px; color:#666;">Танд ирсэн бараа байхгүй байна.</p>`;
+        }
+
+        // ХҮЛЭЭН АВСАН БАРААНЫ ТОО БОЛОН НИЙТ ҮНИЙН ДҮН
+        if (deliveredItems.length > 0) {
+            let deliveredTotalSum = 0;
+            deliveredItems.forEach(p => {
+                deliveredTotalSum += (parseInt(p.price.replace(/[^0-9]/g, '')) || 0);
+            });
+
+            // ЭНД ҮНИЙН ДҮНГЭЭ ХАРАХ ТУСГАЙ ДУГААРЫГ ТОХИРУУЛНА
+            const specialUser = '88638878';
+            let priceDisplay = (query === specialUser) ? `(Нийт <strong>${deliveredTotalSum.toLocaleString()}₮</strong>)` : "";
+
+            html += `<div style="text-align:right; font-size:14px; color:#666; margin-top:15px; padding:15px; border-top:1px dashed #ccc; background:#fcfcfc;">
+                        <i class="fa-solid fa-circle-check" style="color:#5cb85c;"></i> Та нийт <strong>${deliveredItems.length}</strong> бараа хүлээн авсан байна. ${priceDisplay}
+                     </div>`;
+        }
+        
+        resultArea.innerHTML = html;
+    } catch (err) {
+        resultArea.innerHTML = `<p style="text-align:center; color:red;">Алдаа гарлаа.</p>`;
+    }
+};
+
+searchInput.addEventListener("keypress", (e) => { if (e.key === "Enter") searchBtn.click(); });
+
+// ТАНЫ БҮХ МЭДЭЭЛЛҮҮД (СЭРГЭЭСЭН)
+function showDetail(type) {
+    let content = "";
+    if(type === 'branch') {
+        content = `<h3>📍 Хятад хаяг</h3><div style="background:#f0f7ff; padding:15px; border-radius:10px; line-height:1.8;"><p><strong>Нэр:</strong> 舒热</p><p><strong>Утас:</strong> 15674812435</p><p><strong>Хаяг:</strong> 社区建设管理局 利众物流A1区 百力嘎货运,(舒热)</p><p style="color:red; font-size:12px;">* Хаяг дээрээ өөрийн нэр, утасаа заавал нэмж бичнэ үү.</p></div>`;
+    } else if(type === 'price') {
+        content = `<h3>💰 Үнэ тариф</h3><table style="width:100%; border-collapse:collapse;"><tr style="background:#eee;"><th>Төрөл</th><th>Үнэ</th></tr><tr><td>1кг ачаа</td><td>2500₮</td></tr><tr><td>Мкб ачаа</td><td>700￥</td></tr><tr><td>Жижиглэн</td><td>500₮-10000₮</td></tr></table>`;
+    } else if(type === 'guide') {
+        content = `<h3>📘 Видео заавар</h3><div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;"><div style="flex: 1; min-width: 280px; max-width: 320px;"><p style="font-weight:bold; margin-bottom:10px;">1. Таобао дээр хаяг холбох:</p><div style="position:relative; padding-top: 177.77%; height:0; overflow:hidden; border-radius:10px; background:#000;"><iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100054506603119%2Fvideos%2F2006340363111000%2F&show_text=false&t=0" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></div><div style="flex: 1; min-width: 280px; max-width: 320px;"><p style="font-weight:bold; margin-bottom:10px;">2. Пиндуодуо дээр хаяг холбох:</p><div style="position:relative; padding-top: 177.77%; height:0; overflow:hidden; border-radius:10px; background:#000;"><iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2F100054506603119%2Fvideos%2F1122370325967639%2F&show_text=false&t=0" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></div></div>`;
+    } else if(type === 'caution') {
+        content = `<h3>⚠️ Анхааруулга</h3><ul style="line-height:2; color:#555;"><li>Шингэн зүйлс (гоо сайхан, тос)</li><li>Тэсэрч дэлбэрэх аюултай бодис</li><li>Хуулиар хориглосон бүх төрлийн бараа</li></ul>`;
+    }
+    modalBody.innerHTML = content;
+    modal.style.display = "block";
+}
+
+function closeModal() { modal.style.display = "none"; }
+window.onclick = function(event) { if (event.target == modal) closeModal(); }
+</script>
+
+</body>
+</html>
